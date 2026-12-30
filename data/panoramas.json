@@ -1,100 +1,1056 @@
 {
-  "places": [
+  "version": "25.11",
+  "defaultTour": "octobre-2026",
+  "tours": [
     {
-      "id": "point-vue-01",
-      "label": "Point de vue 01",
-      "source_index": 1,
-      "shots": [
+      "id": "octobre-2026",
+      "title": "Visite 2 · La plus récente",
+      "dateLabel": "27 et 29 octobre 2026",
+      "description": "17 points de vue du 27 octobre, des accès aux espaces sous dalle et au plancher ferraillé. Une vue générale en hauteur, prise le 29 octobre, complète cette visite.",
+      "adapter": "equirectangular",
+      "startScene": "octobre-002",
+      "scenes": [
         {
+          "id": "octobre-002",
+          "label": "Accès et éléments en béton",
+          "date": "2026-10-27",
+          "panorama": "assets/360/2026-10/IMG_20261027_165048_00_002.webp",
+          "description": "À proximité des installations de chantier, des éléments en béton sont stockés sur un support. Le passage descend vers le niveau inférieur.",
+          "defaultPosition": {
+            "textureX": 1180,
+            "textureY": 520
+          },
+          "links": [
+            {
+              "target": "octobre-003",
+              "position": {
+                "textureX": 190,
+                "textureY": 680
+              },
+              "label": "Voir le passage inférieur",
+              "kind": "spatial"
+            },
+            {
+              "target": "octobre-010",
+              "position": {
+                "textureX": 1810,
+                "textureY": 615
+              },
+              "label": "Voir la rive du plancher",
+              "kind": "spatial"
+            }
+          ],
+          "infos": [
+            {
+              "title": "Éléments en béton",
+              "text": "Des éléments en béton sont visibles sur un support de stockage.",
+              "position": {
+                "textureX": 1300,
+                "textureY": 440
+              }
+            }
+          ]
+        },
+        {
+          "id": "octobre-003",
+          "label": "Au pied du talus",
+          "date": "2026-10-27",
+          "panorama": "assets/360/2026-10/IMG_20261027_165158_00_003.webp",
+          "description": "Le passage longe le talus, entre des voiles en béton et des zones d’armatures.",
+          "defaultPosition": {
+            "textureX": 1060,
+            "textureY": 520
+          },
+          "links": [
+            {
+              "target": "octobre-002",
+              "position": {
+                "textureX": 1390,
+                "textureY": 535
+              },
+              "label": "Revenir vers les installations",
+              "kind": "spatial"
+            },
+            {
+              "target": "octobre-004",
+              "position": {
+                "textureX": 45,
+                "textureY": 650
+              },
+              "label": "Voir la cour entre les voiles",
+              "kind": "spatial"
+            },
+            {
+              "target": "octobre-009",
+              "position": {
+                "textureX": 1825,
+                "textureY": 600
+              },
+              "label": "Voir le passage entre les voiles",
+              "kind": "spatial"
+            }
+          ],
+          "infos": [
+            {
+              "title": "Talus et ancrages",
+              "text": "La paroi du talus présente des points d’ancrage visibles.",
+              "position": {
+                "textureX": 910,
+                "textureY": 410
+              }
+            }
+          ]
+        },
+        {
+          "id": "octobre-004",
+          "label": "Entre les voiles en béton",
+          "date": "2026-10-27",
+          "panorama": "assets/360/2026-10/IMG_20261027_165247_00_004.webp",
+          "description": "Vue ouverte entre les murs en béton, les coffrages et les espaces sous le plancher étayé.",
+          "defaultPosition": {
+            "textureX": 790,
+            "textureY": 535
+          },
+          "links": [
+            {
+              "target": "octobre-003",
+              "position": {
+                "textureX": 1440,
+                "textureY": 585
+              },
+              "label": "Revenir au pied du talus",
+              "kind": "spatial"
+            },
+            {
+              "target": "octobre-005",
+              "position": {
+                "textureX": 170,
+                "textureY": 580
+              },
+              "label": "Découvrir le niveau étayé",
+              "kind": "spatial"
+            },
+            {
+              "target": "octobre-009",
+              "position": {
+                "textureX": 1900,
+                "textureY": 615
+              },
+              "label": "Voir le passage voisin",
+              "kind": "view"
+            }
+          ],
+          "infos": [
+            {
+              "title": "Coffrage vertical",
+              "text": "Un coffrage bleu et jaune est visible contre le voile en béton.",
+              "position": {
+                "textureX": 790,
+                "textureY": 445
+              }
+            }
+          ]
+        },
+        {
+          "id": "octobre-005",
+          "label": "Sous le plancher étayé",
+          "date": "2026-10-27",
+          "panorama": "assets/360/2026-10/IMG_20261027_165334_00_005.webp",
+          "description": "Sous le plancher, les tours et étais métalliques occupent les espaces de circulation. Des éléments d’étaiement sont également stockés sur place.",
+          "defaultPosition": {
+            "textureX": 930,
+            "textureY": 520
+          },
+          "links": [
+            {
+              "target": "octobre-004",
+              "position": {
+                "textureX": 1520,
+                "textureY": 590
+              },
+              "label": "Revenir vers les voiles",
+              "kind": "spatial"
+            },
+            {
+              "target": "octobre-006",
+              "position": {
+                "textureX": 45,
+                "textureY": 550
+              },
+              "label": "Voir le pied de la grue",
+              "kind": "view"
+            },
+            {
+              "target": "octobre-007",
+              "position": {
+                "textureX": 1030,
+                "textureY": 570
+              },
+              "label": "Voir : Circulation sous les poutres",
+              "kind": "view"
+            }
+          ],
+          "infos": [
+            {
+              "title": "Étaiement du plancher",
+              "text": "Les tours et étais métalliques sont visibles sous la dalle.",
+              "position": {
+                "textureX": 680,
+                "textureY": 390
+              }
+            }
+          ]
+        },
+        {
+          "id": "octobre-006",
+          "label": "Au pied de la grue",
+          "date": "2026-10-27",
+          "panorama": "assets/360/2026-10/IMG_20261027_165411_00_006.webp",
+          "description": "Le mât de la grue traverse une ouverture au sein du gros œuvre. L’étaiement du plancher est visible de part et d’autre.",
+          "defaultPosition": {
+            "textureX": 1020,
+            "textureY": 500
+          },
+          "links": [
+            {
+              "target": "octobre-005",
+              "position": {
+                "textureX": 1770,
+                "textureY": 620
+              },
+              "label": "Voir : Sous le plancher étayé",
+              "kind": "view"
+            }
+          ],
+          "infos": [
+            {
+              "title": "Mât de la grue",
+              "text": "Le pied du mât se trouve dans une ouverture entourée de garde-corps.",
+              "position": {
+                "textureX": 1010,
+                "textureY": 350
+              }
+            }
+          ]
+        },
+        {
+          "id": "octobre-007",
+          "label": "Circulation sous les poutres",
+          "date": "2026-10-27",
+          "panorama": "assets/360/2026-10/IMG_20261027_165459_00_007.webp",
+          "description": "Vue intérieure des voiles, des poutres et du plancher, encore entourés d’étaiements.",
+          "defaultPosition": {
+            "textureX": 1150,
+            "textureY": 520
+          },
+          "links": [
+            {
+              "target": "octobre-005",
+              "position": {
+                "textureX": 1105,
+                "textureY": 565
+              },
+              "label": "Voir : Sous le plancher étayé",
+              "kind": "view"
+            },
+            {
+              "target": "octobre-008",
+              "position": {
+                "textureX": 1640,
+                "textureY": 610
+              },
+              "label": "Voir la zone intérieure voisine",
+              "kind": "spatial"
+            }
+          ],
+          "infos": [
+            {
+              "title": "Poutres et dalle",
+              "text": "Les poutres en béton et la sous-face de la dalle sont visibles.",
+              "position": {
+                "textureX": 920,
+                "textureY": 245
+              }
+            }
+          ]
+        },
+        {
+          "id": "octobre-008",
+          "label": "Au plus près des voiles",
+          "date": "2026-10-27",
+          "panorama": "assets/360/2026-10/IMG_20261027_165538_00_008.webp",
+          "description": "Vue rapprochée d’un voile en béton, des étais et du matériel présent dans une zone intérieure.",
+          "defaultPosition": {
+            "textureX": 1300,
+            "textureY": 520
+          },
+          "links": [
+            {
+              "target": "octobre-007",
+              "position": {
+                "textureX": 1920,
+                "textureY": 620
+              },
+              "label": "Revenir à la circulation intérieure",
+              "kind": "spatial"
+            }
+          ],
+          "infos": [
+            {
+              "title": "Voile en béton",
+              "text": "La surface du voile et ses empreintes de coffrage sont visibles.",
+              "position": {
+                "textureX": 490,
+                "textureY": 510
+              }
+            }
+          ]
+        },
+        {
+          "id": "octobre-009",
+          "label": "Passage entre deux voiles",
+          "date": "2026-10-27",
+          "panorama": "assets/360/2026-10/IMG_20261027_165658_00_009.webp",
+          "description": "Le passage s’ouvre sur le talus, entre deux voiles en béton. Les zones sous le plancher étayé se trouvent de part et d’autre.",
+          "defaultPosition": {
+            "textureX": 1290,
+            "textureY": 530
+          },
+          "links": [
+            {
+              "target": "octobre-004",
+              "position": {
+                "textureX": 80,
+                "textureY": 625
+              },
+              "label": "Voir : Entre les voiles en béton",
+              "kind": "view"
+            },
+            {
+              "target": "octobre-003",
+              "position": {
+                "textureX": 1580,
+                "textureY": 625
+              },
+              "label": "Rejoindre le pied du talus",
+              "kind": "spatial"
+            }
+          ],
+          "infos": [
+            {
+              "title": "Soutènement du talus",
+              "text": "La paroi et plusieurs points d’ancrage sont visibles dans l’axe du passage.",
+              "position": {
+                "textureX": 1270,
+                "textureY": 435
+              }
+            }
+          ]
+        },
+        {
+          "id": "octobre-010",
+          "label": "En rive du plancher",
+          "date": "2026-10-27",
+          "panorama": "assets/360/2026-10/IMG_20261027_165820_00_010.webp",
+          "description": "Vue de la zone de ferraillage depuis la circulation périphérique, avec la grue et une tour d’accès bleue.",
+          "defaultPosition": {
+            "textureX": 1000,
+            "textureY": 535
+          },
+          "links": [
+            {
+              "target": "octobre-002",
+              "position": {
+                "textureX": 1455,
+                "textureY": 580
+              },
+              "label": "Revenir vers les installations",
+              "kind": "spatial"
+            },
+            {
+              "target": "octobre-011",
+              "position": {
+                "textureX": 490,
+                "textureY": 625
+              },
+              "label": "Voir la zone de stockage",
+              "kind": "spatial"
+            }
+          ],
+          "infos": [
+            {
+              "title": "Ferraillage et coffrage",
+              "text": "Les armatures du plancher et son coffrage périphérique sont visibles.",
+              "position": {
+                "textureX": 1000,
+                "textureY": 590
+              }
+            }
+          ]
+        },
+        {
+          "id": "octobre-011",
+          "label": "Zone de stockage des coffrages",
+          "date": "2026-10-27",
+          "panorama": "assets/360/2026-10/IMG_20261027_165930_00_011.webp",
+          "description": "Des panneaux de coffrage et du matériel sont entreposés à proximité de la zone de construction et de la grue.",
+          "defaultPosition": {
+            "textureX": 880,
+            "textureY": 535
+          },
+          "links": [
+            {
+              "target": "octobre-010",
+              "position": {
+                "textureX": 1270,
+                "textureY": 610
+              },
+              "label": "Revenir en rive du plancher",
+              "kind": "spatial"
+            },
+            {
+              "target": "octobre-012",
+              "position": {
+                "textureX": 490,
+                "textureY": 645
+              },
+              "label": "Voir la zone côté rue",
+              "kind": "spatial"
+            }
+          ],
+          "infos": [
+            {
+              "title": "Panneaux de coffrage",
+              "text": "Les panneaux bleus et jaunes sont stockés à plat à proximité des postes de travail.",
+              "position": {
+                "textureX": 850,
+                "textureY": 700
+              }
+            }
+          ]
+        },
+        {
+          "id": "octobre-012",
+          "label": "Côté rue et coffrages",
+          "date": "2026-10-27",
+          "panorama": "assets/360/2026-10/IMG_20261027_170044_00_012.webp",
+          "description": "Depuis le bord du chantier, la vue plonge sur les voiles, les coffrages et le matériel. La rue apparaît de part et d’autre.",
+          "defaultPosition": {
+            "textureX": 1050,
+            "textureY": 535
+          },
+          "links": [
+            {
+              "target": "octobre-011",
+              "position": {
+                "textureX": 1330,
+                "textureY": 660
+              },
+              "label": "Revenir au stockage des coffrages",
+              "kind": "spatial"
+            },
+            {
+              "target": "octobre-013",
+              "position": {
+                "textureX": 1020,
+                "textureY": 650
+              },
+              "label": "S’approcher des coffrages",
+              "kind": "spatial"
+            }
+          ],
+          "infos": [
+            {
+              "title": "Coffrage en place",
+              "text": "Des panneaux de coffrage verticaux sont installés dans la zone de travail.",
+              "position": {
+                "textureX": 895,
+                "textureY": 500
+              }
+            }
+          ]
+        },
+        {
+          "id": "octobre-013",
+          "label": "Auprès des coffrages verticaux",
+          "date": "2026-10-27",
+          "panorama": "assets/360/2026-10/IMG_20261027_170143_00_013.webp",
+          "description": "Vue au niveau des coffrages en place, des armatures et du matériel de levage.",
+          "defaultPosition": {
+            "textureX": 1210,
+            "textureY": 520
+          },
+          "links": [
+            {
+              "target": "octobre-012",
+              "position": {
+                "textureX": 500,
+                "textureY": 610
+              },
+              "label": "Revenir au point de vue côté rue",
+              "kind": "spatial"
+            },
+            {
+              "target": "octobre-014",
+              "position": {
+                "textureX": 735,
+                "textureY": 705
+              },
+              "label": "Voir le pied du terrassement",
+              "kind": "spatial"
+            },
+            {
+              "target": "octobre-015",
+              "position": {
+                "textureX": 1480,
+                "textureY": 645
+              },
+              "label": "Voir l’autre côté des coffrages",
+              "kind": "spatial"
+            }
+          ],
+          "infos": [
+            {
+              "title": "Coffrages verticaux",
+              "text": "Les grands panneaux de coffrage, leurs appuis et leurs plateformes sont visibles.",
+              "position": {
+                "textureX": 1200,
+                "textureY": 440
+              }
+            }
+          ]
+        },
+        {
+          "id": "octobre-014",
+          "label": "Au pied du terrassement",
+          "date": "2026-10-27",
+          "panorama": "assets/360/2026-10/IMG_20261027_170220_00_014.webp",
+          "description": "Vue rapprochée du terrain découpé, des attentes d’armatures et de la zone de coffrage.",
+          "defaultPosition": {
+            "textureX": 1430,
+            "textureY": 535
+          },
+          "links": [
+            {
+              "target": "octobre-013",
+              "position": {
+                "textureX": 70,
+                "textureY": 650
+              },
+              "label": "Revenir auprès des coffrages",
+              "kind": "spatial"
+            }
+          ],
+          "infos": [
+            {
+              "title": "Terrassement visible",
+              "text": "La coupe du terrain et les matériaux en place sont visibles à proximité du gros œuvre.",
+              "position": {
+                "textureX": 690,
+                "textureY": 580
+              }
+            }
+          ]
+        },
+        {
+          "id": "octobre-015",
+          "label": "Voiles et armatures",
+          "date": "2026-10-27",
+          "panorama": "assets/360/2026-10/IMG_20261027_170421_00_015.webp",
+          "description": "Entre les coffrages et un voile déjà réalisé, des armatures et des éléments de matériel sont répartis sur le plancher.",
+          "defaultPosition": {
+            "textureX": 1050,
+            "textureY": 520
+          },
+          "links": [
+            {
+              "target": "octobre-013",
+              "position": {
+                "textureX": 70,
+                "textureY": 645
+              },
+              "label": "Revenir de l’autre côté des coffrages",
+              "kind": "spatial"
+            },
+            {
+              "target": "octobre-016",
+              "position": {
+                "textureX": 1080,
+                "textureY": 575
+              },
+              "label": "Découvrir le plancher ferraillé",
+              "kind": "spatial"
+            }
+          ],
+          "infos": [
+            {
+              "title": "Voile réalisé",
+              "text": "Le voile en béton se distingue des panneaux de coffrage encore en place.",
+              "position": {
+                "textureX": 1510,
+                "textureY": 420
+              }
+            }
+          ]
+        },
+        {
+          "id": "octobre-016",
+          "label": "Le plancher en préparation",
+          "date": "2026-10-27",
+          "panorama": "assets/360/2026-10/IMG_20261027_170500_00_016.webp",
+          "description": "Vue de la surface du plancher, de ses armatures et de ses réservations, à proximité des voiles et de la grue.",
+          "defaultPosition": {
+            "textureX": 1040,
+            "textureY": 540
+          },
+          "links": [
+            {
+              "target": "octobre-015",
+              "position": {
+                "textureX": 1970,
+                "textureY": 625
+              },
+              "label": "Revenir vers les voiles et coffrages",
+              "kind": "spatial"
+            },
+            {
+              "target": "octobre-017",
+              "position": {
+                "textureX": 930,
+                "textureY": 565
+              },
+              "label": "Voir le centre du plancher",
+              "kind": "spatial"
+            }
+          ],
+          "infos": [
+            {
+              "title": "Armatures et réservations",
+              "text": "Des treillis, des armatures et des réservations sont visibles sur le plancher.",
+              "position": {
+                "textureX": 1120,
+                "textureY": 730
+              }
+            }
+          ]
+        },
+        {
+          "id": "octobre-017",
+          "label": "Au centre du plancher",
+          "date": "2026-10-27",
+          "panorama": "assets/360/2026-10/IMG_20261027_170548_00_017.webp",
+          "description": "Vue d’ensemble du ferraillage, des gaines et des attentes d’armatures, avec les coffrages et le talus en arrière-plan.",
+          "defaultPosition": {
+            "textureX": 1050,
+            "textureY": 535
+          },
+          "links": [
+            {
+              "target": "octobre-016",
+              "position": {
+                "textureX": 875,
+                "textureY": 595
+              },
+              "label": "Revenir près des coffrages",
+              "kind": "spatial"
+            },
+            {
+              "target": "octobre-018",
+              "position": {
+                "textureX": 1850,
+                "textureY": 605
+              },
+              "label": "Voir le bord côté talus",
+              "kind": "spatial"
+            }
+          ],
+          "infos": [
+            {
+              "title": "Gaines et ferraillage",
+              "text": "Plusieurs gaines cheminent entre les armatures du plancher.",
+              "position": {
+                "textureX": 610,
+                "textureY": 750
+              }
+            }
+          ]
+        },
+        {
+          "id": "octobre-018",
+          "label": "Le plancher côté talus",
+          "date": "2026-10-27",
+          "panorama": "assets/360/2026-10/IMG_20261027_170639_00_018.webp",
+          "description": "Le niveau supérieur ouvre une vue sur le talus et sur les voiles du niveau inférieur, avec les armatures au premier plan.",
+          "defaultPosition": {
+            "textureX": 1130,
+            "textureY": 530
+          },
+          "links": [
+            {
+              "target": "octobre-017",
+              "position": {
+                "textureX": 515,
+                "textureY": 605
+              },
+              "label": "Revenir au centre du plancher",
+              "kind": "spatial"
+            },
+            {
+              "target": "octobre-019",
+              "position": {
+                "textureX": 1460,
+                "textureY": 395
+              },
+              "label": "Vue générale en hauteur · 29 octobre",
+              "kind": "temporal"
+            }
+          ],
+          "infos": [
+            {
+              "title": "Niveau inférieur visible",
+              "text": "Les voiles du niveau inférieur apparaissent au-delà du bord du plancher.",
+              "position": {
+                "textureX": 1200,
+                "textureY": 620
+              }
+            }
+          ]
+        },
+        {
+          "id": "octobre-019",
+          "label": "Vue générale en hauteur · 29 octobre",
+          "date": "2026-10-29",
+          "panorama": "assets/360/2026-10/IMG_20261029_102519_00_019.webp",
+          "description": "Vue complémentaire prise le 29 octobre 2026 depuis le terrain en surplomb. Elle permet de situer les planchers, la grue et le talus dans l’ensemble du chantier.",
+          "defaultPosition": {
+            "textureX": 900,
+            "textureY": 535
+          },
+          "links": [
+            {
+              "target": "octobre-018",
+              "position": {
+                "textureX": 865,
+                "textureY": 620
+              },
+              "label": "Retour à la visite du 27 octobre",
+              "kind": "temporal"
+            }
+          ],
+          "infos": [
+            {
+              "title": "Le chantier dans son ensemble",
+              "text": "La vue en hauteur met en relation les planchers, les voiles et le talus.",
+              "position": {
+                "textureX": 1120,
+                "textureY": 565
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "septembre-2026",
+      "title": "Visite 1 · Archive",
+      "dateLabel": "3 septembre 2026",
+      "description": "Les 7 points de vue du relevé de septembre, désormais reliés par des hotspots pour retrouver les différentes zones du chantier.",
+      "adapter": "dual-fisheye",
+      "startScene": "point-vue-01",
+      "scenes": [
+        {
+          "id": "point-vue-01",
+          "label": "Tour d’accès et bord du chantier",
           "date": "2026-09-03",
           "panorama": "assets/360/selection-01-2026-09-03.jpg",
           "thumbnail": "assets/images/selection-01-2026-09-03-thumb.webp",
-          "description": "Relevé immersif du chantier — point de vue 01.",
-          "markers": []
-        }
-      ]
-    },
-    {
-      "id": "point-vue-02",
-      "label": "Point de vue 02",
-      "source_index": 5,
-      "shots": [
+          "description": "Vue depuis le bord haut, près de la tour métallique bleue et de la grue.",
+          "defaultPosition": {
+            "yaw": 3.141593,
+            "pitch": -0.090806
+          },
+          "links": [
+            {
+              "target": "point-vue-02",
+              "label": "Voir la vue 02 · Vue d’ensemble depuis la rue",
+              "position": {
+                "yaw": 2.700281,
+                "pitch": -0.040806
+              },
+              "kind": "view"
+            },
+            {
+              "target": "point-vue-05",
+              "label": "Voir la vue 05 · Pied de grue et escalier",
+              "position": {
+                "yaw": 4.231271,
+                "pitch": -0.299851
+              },
+              "kind": "view"
+            }
+          ],
+          "infos": [
+            {
+              "title": "Tour d’accès",
+              "text": "La structure métallique bleue et ses paliers sont visibles au bord du chantier.",
+              "position": {
+                "yaw": 5.753923,
+                "pitch": 0.145448
+              }
+            }
+          ]
+        },
         {
+          "id": "point-vue-02",
+          "label": "Vue d’ensemble depuis la rue",
           "date": "2026-09-03",
           "panorama": "assets/360/selection-02-2026-09-03.jpg",
           "thumbnail": "assets/images/selection-02-2026-09-03-thumb.webp",
-          "description": "Relevé immersif du chantier — point de vue 02.",
-          "markers": []
-        }
-      ]
-    },
-    {
-      "id": "point-vue-03",
-      "label": "Point de vue 03",
-      "source_index": 7,
-      "shots": [
+          "description": "Vue depuis la clôture du chantier vers le ferraillage en partie basse et les bâtiments voisins.",
+          "defaultPosition": {
+            "yaw": 3.270482,
+            "pitch": -0.2361
+          },
+          "links": [
+            {
+              "target": "point-vue-01",
+              "label": "Voir la vue 01 · Tour d’accès et bord du chantier",
+              "position": {
+                "yaw": 3.916845,
+                "pitch": -0.023423
+              },
+              "kind": "view"
+            },
+            {
+              "target": "point-vue-03",
+              "label": "Voir la vue 03 · Accès près des bungalows",
+              "position": {
+                "yaw": 4.198198,
+                "pitch": -0.303648
+              },
+              "kind": "view"
+            }
+          ],
+          "infos": [
+            {
+              "title": "Ferraillage en partie basse",
+              "text": "Une nappe d’armatures occupe la partie basse, derrière les protections orange.",
+              "position": {
+                "yaw": 3.189796,
+                "pitch": -0.414962
+              }
+            }
+          ]
+        },
         {
+          "id": "point-vue-03",
+          "label": "Accès près des bungalows",
           "date": "2026-09-03",
           "panorama": "assets/360/selection-03-2026-09-03.jpg",
           "thumbnail": "assets/images/selection-03-2026-09-03-thumb.webp",
-          "description": "Relevé immersif du chantier — point de vue 03.",
-          "markers": []
-        }
-      ]
-    },
-    {
-      "id": "point-vue-04",
-      "label": "Point de vue 04",
-      "source_index": 10,
-      "shots": [
+          "description": "Vue depuis le cheminement bordant les bungalows, au-dessus de la zone de stockage.",
+          "defaultPosition": {
+            "yaw": 3.350828,
+            "pitch": -0.154542
+          },
+          "links": [
+            {
+              "target": "point-vue-02",
+              "label": "Voir la vue 02 · Vue d’ensemble depuis la rue",
+              "position": {
+                "yaw": 0.531886,
+                "pitch": -0.133001
+              },
+              "kind": "view"
+            },
+            {
+              "target": "point-vue-04",
+              "label": "Voir la vue 04 · Stockage des armatures",
+              "position": {
+                "yaw": 3.277219,
+                "pitch": -0.44625
+              },
+              "kind": "view"
+            }
+          ],
+          "infos": [
+            {
+              "title": "Paroi de fouille",
+              "text": "La paroi mise à nu borde la partie basse du chantier.",
+              "position": {
+                "yaw": 4.144121,
+                "pitch": 0.03272
+              }
+            }
+          ]
+        },
         {
+          "id": "point-vue-04",
+          "label": "Stockage des armatures",
           "date": "2026-09-03",
           "panorama": "assets/360/selection-04-2026-09-03.jpg",
           "thumbnail": "assets/images/selection-04-2026-09-03-thumb.webp",
-          "description": "Relevé immersif du chantier — point de vue 04.",
-          "markers": []
-        }
-      ]
-    },
-    {
-      "id": "point-vue-05",
-      "label": "Point de vue 05",
-      "source_index": 12,
-      "shots": [
+          "description": "Vue au niveau des piles de treillis et d’armatures, près des coffrages en bois.",
+          "defaultPosition": {
+            "yaw": 3.141593,
+            "pitch": -0.171884
+          },
+          "links": [
+            {
+              "target": "point-vue-03",
+              "label": "Voir la vue 03 · Accès près des bungalows",
+              "position": {
+                "yaw": 5.950375,
+                "pitch": 0.133721
+              },
+              "kind": "view"
+            },
+            {
+              "target": "point-vue-05",
+              "label": "Voir la vue 05 · Pied de grue et escalier",
+              "position": {
+                "yaw": 3.10582,
+                "pitch": -0.090787
+              },
+              "kind": "view"
+            }
+          ],
+          "infos": [
+            {
+              "title": "Treillis stockés",
+              "text": "Plusieurs piles de treillis métalliques sont déposées dans cette zone.",
+              "position": {
+                "yaw": 0.176807,
+                "pitch": -0.5907
+              }
+            }
+          ]
+        },
         {
+          "id": "point-vue-05",
+          "label": "Pied de grue et escalier",
           "date": "2026-09-03",
           "panorama": "assets/360/selection-05-2026-09-03.jpg",
           "thumbnail": "assets/images/selection-05-2026-09-03-thumb.webp",
-          "description": "Relevé immersif du chantier — point de vue 05.",
-          "markers": []
-        }
-      ]
-    },
-    {
-      "id": "point-vue-06",
-      "label": "Point de vue 06",
-      "source_index": 15,
-      "shots": [
+          "description": "Vue au pied de la grue, près de l’escalier métallique et de la benne.",
+          "defaultPosition": {
+            "yaw": 0.0,
+            "pitch": -0.058376
+          },
+          "links": [
+            {
+              "target": "point-vue-04",
+              "label": "Voir la vue 04 · Stockage des armatures",
+              "position": {
+                "yaw": 4.262171,
+                "pitch": -0.21697
+              },
+              "kind": "view"
+            },
+            {
+              "target": "point-vue-06",
+              "label": "Voir la vue 06 · Nappe d’armatures",
+              "position": {
+                "yaw": 2.788419,
+                "pitch": -0.27962
+              },
+              "kind": "view"
+            },
+            {
+              "target": "point-vue-01",
+              "label": "Voir la vue 01 · Tour d’accès et bord du chantier",
+              "position": {
+                "yaw": 0.042943,
+                "pitch": 0.233432
+              },
+              "kind": "view"
+            }
+          ],
+          "infos": [
+            {
+              "title": "Escalier métallique",
+              "text": "Cet escalier relie visuellement le niveau bas au bord haut du chantier.",
+              "position": {
+                "yaw": 0.0,
+                "pitch": -0.204315
+              }
+            }
+          ]
+        },
         {
+          "id": "point-vue-06",
+          "label": "Nappe d’armatures",
           "date": "2026-09-03",
           "panorama": "assets/360/selection-06-2026-09-03.jpg",
           "thumbnail": "assets/images/selection-06-2026-09-03-thumb.webp",
-          "description": "Relevé immersif du chantier — point de vue 06.",
-          "markers": []
-        }
-      ]
-    },
-    {
-      "id": "point-vue-07",
-      "label": "Point de vue 07",
-      "source_index": 24,
-      "shots": [
+          "description": "Vue au niveau du ferraillage, avec les parois périphériques et la grue autour du chantier.",
+          "defaultPosition": {
+            "yaw": 3.141593,
+            "pitch": -0.139453
+          },
+          "links": [
+            {
+              "target": "point-vue-05",
+              "label": "Voir la vue 05 · Pied de grue et escalier",
+              "position": {
+                "yaw": 3.917098,
+                "pitch": -0.038061
+              },
+              "kind": "view"
+            },
+            {
+              "target": "point-vue-07",
+              "label": "Voir la vue 07 · Rive du ferraillage et paroi",
+              "position": {
+                "yaw": 1.015272,
+                "pitch": -0.021712
+              },
+              "kind": "view"
+            }
+          ],
+          "infos": [
+            {
+              "title": "Armatures au sol",
+              "text": "Les barres sont disposées en réseau sur la surface, avec des attentes verticales visibles.",
+              "position": {
+                "yaw": 0.04658,
+                "pitch": -0.528447
+              }
+            }
+          ]
+        },
         {
+          "id": "point-vue-07",
+          "label": "Rive du ferraillage et paroi",
           "date": "2026-09-03",
           "panorama": "assets/360/selection-07-2026-09-03.jpg",
           "thumbnail": "assets/images/selection-07-2026-09-03-thumb.webp",
-          "description": "Relevé immersif du chantier — point de vue 07.",
-          "markers": []
+          "description": "Vue depuis la rive du ferraillage, au plus près de la paroi de fouille.",
+          "defaultPosition": {
+            "yaw": 3.141593,
+            "pitch": -0.171884
+          },
+          "links": [
+            {
+              "target": "point-vue-06",
+              "label": "Voir la vue 06 · Nappe d’armatures",
+              "position": {
+                "yaw": 3.221608,
+                "pitch": -0.285094
+              },
+              "kind": "view"
+            }
+          ],
+          "infos": [
+            {
+              "title": "Paroi de fouille",
+              "text": "Cette vue rapprochée montre la texture de la paroi et la rive de la zone ferraillée.",
+              "position": {
+                "yaw": 6.244249,
+                "pitch": 0.038907
+              }
+            }
+          ]
         }
       ]
     }

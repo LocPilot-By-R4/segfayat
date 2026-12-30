@@ -9,13 +9,15 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@photo-sphere-viewer/core@5.15.1/index.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@photo-sphere-viewer/video-plugin@5.15.1/index.min.css">
-  <link rel="stylesheet" href="assets/css/styles.css?v=25.10">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@photo-sphere-viewer/markers-plugin@5.15.1/index.min.css">
+  <link rel="stylesheet" href="assets/css/styles.css?v=25.11">
   <script type="importmap">
   {
     "imports": {
       "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
       "@photo-sphere-viewer/core": "https://cdn.jsdelivr.net/npm/@photo-sphere-viewer/core@5.15.1/index.module.js",
       "@photo-sphere-viewer/dual-fisheye-adapter": "https://cdn.jsdelivr.net/npm/@photo-sphere-viewer/dual-fisheye-adapter@5.15.1/index.module.js",
+      "@photo-sphere-viewer/markers-plugin": "https://cdn.jsdelivr.net/npm/@photo-sphere-viewer/markers-plugin@5.15.1/index.module.js",
       "@photo-sphere-viewer/equirectangular-video-adapter": "https://cdn.jsdelivr.net/npm/@photo-sphere-viewer/equirectangular-video-adapter@5.15.1/index.module.js",
       "@photo-sphere-viewer/video-plugin": "https://cdn.jsdelivr.net/npm/@photo-sphere-viewer/video-plugin@5.15.1/index.module.js"
     }
@@ -87,11 +89,11 @@
           </figure>
 
           <a class="hero-360-card" href="#immersion" aria-label="Explorer les relevés immersifs à 360 degrés">
-            <img src="assets/photos/2026-07/20260731_103258.webp" alt="">
+            <img src="assets/360/2026-10/IMG_20261029_102519_00_019.webp" alt="">
             <span class="badge-360">360°</span>
             <span>
               <small>Immersion chantier</small>
-              <strong>7 points de vue</strong>
+              <strong id="hero-tour-count">2 visites · 25 panoramas</strong>
               <em>Explorer →</em>
             </span>
           </a>
@@ -102,11 +104,11 @@
         <div class="stats-bar" id="project-stats">
           <article>
             <span class="stat-icon">▣</span>
-            <div><small>Dernière mise à jour</small><strong id="stat-date">—</strong></div>
+            <div><small>Dernier relevé publié</small><strong id="stat-date">—</strong></div>
           </article>
           <article>
             <span class="stat-icon">△</span>
-            <div><small>Vues 360°</small><strong id="stat-phase">7 vues</strong></div>
+            <div><small>Vues 360°</small><strong id="stat-phase">25 vues · 2 visites</strong></div>
           </article>
           <article>
             <span class="stat-icon">▧</span>
@@ -246,41 +248,60 @@
       </div>
     </section>
 
-    <section class="section immersion-section" id="immersion">
+    <section class="section immersion-section" id="immersion" aria-labelledby="immersion-title">
       <div class="container">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">Sélection · 7 points de vue</p>
-            <h2>Immersion 360°</h2>
-            <p>Une sélection des vues les plus représentatives du relevé Insta360 du 3 septembre 2026.</p>
+            <p class="eyebrow">Deux visites · 25 panoramas</p>
+            <h2 id="immersion-title">Au cœur du chantier, à 360°</h2>
+            <p>Choisissez une visite, regardez autour de vous et cliquez sur les hotspots pour changer de point de vue ou découvrir un élément du chantier.</p>
           </div>
-          <div class="psv-credit">Photo Sphere Viewer · Dual Fisheye</div>
         </div>
 
-        <div class="immersive-layout demo-360-layout">
+        <div id="tour-selector" class="tour-selector" role="group" aria-label="Choisir une visite virtuelle"></div>
+        <p id="tour-description" class="tour-description">Visite du 27 octobre 2026 et vue complémentaire du 29 octobre.</p>
+        <div class="tour-legend"><span><b aria-hidden="true">↑</b> Changer de point de vue</span><span><b class="info" aria-hidden="true">i</b> Découvrir un repère</span><span>Glissez dans l’image pour regarder autour</span></div>
+
+        <div class="immersive-layout tour-layout">
           <aside class="pano-places">
             <h3>Points de vue</h3>
             <div id="pano-place-list"></div>
           </aside>
 
-          <div class="viewer-shell" id="viewer-shell">
-            <div class="viewer-toolbar">
-              <span id="viewer-place-label">Point de vue 01</span>
-              <span>3 septembre 2026</span>
-            </div>
-            <div id="viewer" aria-label="Visionneuse panoramique 360 degrés"></div>
-            <div class="panorama-media-actions"><button type="button" id="pano-select-current" class="btn btn-outline">Sélectionner ce panorama</button><button type="button" id="pano-download-current" class="btn btn-outline">Télécharger ce panorama 360°</button><button type="button" id="pano-select-all" class="btn btn-outline">Sélectionner les 7 panoramas</button></div>
-
-            <div id="viewer-fallback" class="viewer-fallback" hidden>
-              <div class="viewer-error-card">
-                <div class="viewer-error-icon" aria-hidden="true">360°</div>
-                <strong>Impossible d’afficher cette vue</strong>
-                <span>Vous pouvez sélectionner un autre point de vue.</span>
-                <button type="button" class="btn btn-gold viewer-retry" id="viewer-retry">Réessayer</button>
+          <div class="tour-main">
+            <div class="viewer-shell" id="viewer-shell">
+              <div class="viewer-toolbar">
+                <span id="viewer-place-label">Chargement de la visite…</span>
+                <span id="viewer-date">27 octobre 2026</span>
+              </div>
+              <div id="viewer" aria-label="Visionneuse panoramique 360 degrés" aria-busy="true" tabindex="-1"></div>
+              <div id="viewer-fallback" class="viewer-fallback" hidden>
+                <div class="viewer-error-card">
+                  <div class="viewer-error-icon" aria-hidden="true">360°</div>
+                  <strong>Impossible d’afficher cette vue</strong>
+                  <span>Réessayez ou choisissez un autre point de vue dans la liste.</span>
+                  <button type="button" class="btn btn-gold viewer-retry" id="viewer-retry">Réessayer</button>
+                </div>
               </div>
             </div>
+            <div class="tour-scene-footer">
+              <p id="tour-scene-description" tabindex="-1"></p>
+              <div class="tour-step-controls" aria-label="Parcourir les points de vue">
+                <button type="button" id="pano-prev" aria-label="Point de vue précédent" disabled>‹</button>
+                <span id="pano-counter">—</span>
+                <button type="button" id="pano-next" aria-label="Point de vue suivant" disabled>›</button>
+              </div>
+            </div>
+            <div id="tour-scene-links" class="tour-scene-links" role="group" aria-label="Hotspots de la vue actuelle"></div>
+            <div class="panorama-media-actions">
+              <button type="button" id="pano-select-current" class="btn btn-outline" aria-pressed="false" disabled>Sélectionner ce panorama</button>
+              <button type="button" id="pano-download-current" class="btn btn-outline" disabled>Télécharger ce panorama 360°</button>
+              <button type="button" id="pano-select-all" class="btn btn-outline">Sélectionner les panoramas de cette visite</button>
+            </div>
+            <p id="tour-live-status" class="sr-only" role="status" aria-live="polite">Chargement de la visite…</p>
           </div>
         </div>
+        <noscript><p>Activez JavaScript pour explorer les visites interactives à 360°.</p></noscript>
       </div>
     </section>
 
@@ -443,7 +464,7 @@
         </div>
         <div class="about-copy">
           <p>
-            Ce site documente la construction du complexe hôtelier à partir des reportages réellement réalisés sur le terrain. Les premières archives intégrées couvrent cinq relevés photographiques de juillet 2026.
+            Ce site documente la construction du complexe hôtelier à partir des reportages réalisés sur le terrain depuis juin 2026. Deux visites immersives, en septembre et en octobre, complètent les photographies et les timelapses pour explorer le chantier à différentes dates.
           </p>
           <p>
             À la livraison, l'ensemble constituera une archive complète du chantier et pourra être
@@ -542,8 +563,8 @@
     <p class="video-viewer-hint">Glissez pour regarder autour · Molette, boutons +/− ou pincement pour zoomer · ▶ pour lire · Échap pour fermer</p>
   </dialog>
 
-  <script src="assets/js/app.js?v=25.10" defer></script>
+  <script src="assets/js/app.js?v=25.11" defer></script>
   <script src="assets/js/planning.js?v=25.5" defer></script>
-  <script type="module" src="assets/js/360-viewer.js?v=25.9"></script>
+  <script type="module" src="assets/js/360-viewer.js?v=25.11"></script>
 </body>
 </html>

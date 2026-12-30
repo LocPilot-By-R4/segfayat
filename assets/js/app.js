@@ -87,7 +87,6 @@
 
   function updateStats(project, reports, videos) {
     $("#stat-date").textContent = formatDate(project.lastUpdate);
-    $("#stat-phase").textContent = "7 vues";
     $("#stat-photos").textContent = reports.reduce((sum, report) => sum + (report.photoCount || report.photos.length), 0);
     $("#stat-videos").textContent = videos.length;
   }
@@ -1061,7 +1060,7 @@
     setupViewSwitch();
 
     try {
-      const response = await fetch("data/chantier.json?v=25-9", { cache: "no-store" });
+      const response = await fetch("data/chantier.json?v=25.11", { cache: "no-store" });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const data = await response.json();
 

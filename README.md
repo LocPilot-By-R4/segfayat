@@ -1,4 +1,4 @@
-> **Version actuelle : V25.10.** La mise en avant des timelapses et les consignes de test sont décrites dans [README-V25.10.md](README-V25.10.md). Le fonctionnement du lecteur reste décrit dans [README-V25.9.md](README-V25.9.md). Les notes ci-dessous retracent les versions précédentes.
+> **Version actuelle : V25.11.** Les deux visites virtuelles et leurs hotspots sont décrits dans [README-V25.11.md](README-V25.11.md). La mise en avant des timelapses reste décrite dans [README-V25.10.md](README-V25.10.md), et leur lecteur dans [README-V25.9.md](README-V25.9.md). Les notes ci-dessous retracent les versions précédentes ; pour les panoramas, utiliser le schéma `tours[].scenes[]` de la V25.11.
 
 # Suivi de chantier – Complexe hôtelier 4★+ · Domaine de La Mongie
 
