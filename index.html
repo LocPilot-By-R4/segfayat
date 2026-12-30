@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@photo-sphere-viewer/core@5.15.1/index.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@photo-sphere-viewer/video-plugin@5.15.1/index.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@photo-sphere-viewer/markers-plugin@5.15.1/index.min.css">
-  <link rel="stylesheet" href="assets/css/styles.css?v=25.11">
+  <link rel="stylesheet" href="assets/css/styles.css?v=25.11.1">
   <script type="importmap">
   {
     "imports": {
@@ -260,7 +260,7 @@
 
         <div id="tour-selector" class="tour-selector" role="group" aria-label="Choisir une visite virtuelle"></div>
         <p id="tour-description" class="tour-description">Visite du 27 octobre 2026 et vue complémentaire du 29 octobre.</p>
-        <div class="tour-legend"><span><b aria-hidden="true">↑</b> Changer de point de vue</span><span><b class="info" aria-hidden="true">i</b> Découvrir un repère</span><span>Glissez dans l’image pour regarder autour</span></div>
+        <div class="tour-legend"><span><b aria-hidden="true">↑</b> Changer de point de vue</span><span><b class="info" aria-hidden="true">i</b> Découvrir un repère</span><span id="tour-drag-hint">Glissez dans l’image pour regarder autour</span></div>
 
         <div class="immersive-layout tour-layout">
           <aside class="pano-places">
@@ -275,6 +275,10 @@
                 <span id="viewer-date">27 octobre 2026</span>
               </div>
               <div id="viewer" aria-label="Visionneuse panoramique 360 degrés" aria-busy="true" tabindex="-1"></div>
+              <div id="tour-static-view" class="tour-static-view" hidden>
+                <img id="tour-static-image" alt="">
+                <p>Aperçu fixe : l’exploration 360° n’est pas disponible dans ce navigateur. Les points de vue et leurs informations restent accessibles ci-dessous.</p>
+              </div>
               <div id="viewer-fallback" class="viewer-fallback" hidden>
                 <div class="viewer-error-card">
                   <div class="viewer-error-icon" aria-hidden="true">360°</div>
@@ -293,6 +297,7 @@
               </div>
             </div>
             <div id="tour-scene-links" class="tour-scene-links" role="group" aria-label="Hotspots de la vue actuelle"></div>
+            <div id="tour-static-info" class="tour-static-info" tabindex="-1" hidden></div>
             <div class="panorama-media-actions">
               <button type="button" id="pano-select-current" class="btn btn-outline" aria-pressed="false" disabled>Sélectionner ce panorama</button>
               <button type="button" id="pano-download-current" class="btn btn-outline" disabled>Télécharger ce panorama 360°</button>
@@ -565,6 +570,6 @@
 
   <script src="assets/js/app.js?v=25.11" defer></script>
   <script src="assets/js/planning.js?v=25.5" defer></script>
-  <script type="module" src="assets/js/360-viewer.js?v=25.11"></script>
+  <script type="module" src="assets/js/360-viewer.js?v=25.11.1"></script>
 </body>
 </html>

@@ -6,6 +6,7 @@ const $ = selector => document.querySelector(selector);
 const state = {
   data: null, tour: null, scene: null, viewer: null, markers: null,
   adapter: null, ready: null, loading: false, loaded: false, queued: null,
+  viewerUnavailable: false,
   remembered: new Map(),
 };
 const dateLabel = value => new Intl.DateTimeFormat("fr-FR", {
@@ -79,6 +80,19 @@ function infoContent(info) {
   return `<div class="tour-info-panel"><p class="eyebrow">Repère · ${escapeHTML(dateLabel(state.scene.date))}</p><h3>${escapeHTML(info.title)}</h3><p>${escapeHTML(info.text)}</p></div>`;
 }
 
+function showInfo(info) {
+  if (state.loading || !state.loaded) return;
+  if (state.viewerUnavailable) {
+    const panel = $("#tour-static-info");
+    panel.innerHTML = infoContent(info);
+    panel.hidden = false;
+    panel.focus({ preventScroll: true });
+  } else {
+    state.viewer.rotate(info.position);
+    state.viewer.panel.show({ id: "tour-info", content: infoContent(info) });
+  }
+}
+
 function activateMarker(marker, keyboard = false) {
   if (state.loading || !state.loaded) return;
   if (marker.data.target) {
@@ -105,10 +119,17 @@ function createViewer(adapter) {
   };
   if (adapter === "dual-fisheye") options.adapter = DualFisheyeAdapter;
   const viewer = new Viewer(options);
+  const markers = viewer.getPlugin(MarkersPlugin);
+  // PSV returns a partial instance, rather than throwing, when WebGL is unavailable.
+  if (!viewer.renderer || !markers) {
+    viewer.destroy();
+    state.viewerUnavailable = true;
+    return;
+  }
   state.viewer = viewer;
   state.adapter = adapter;
   state.ready = new Promise(resolve => viewer.addEventListener("ready", resolve, { once: true }));
-  state.markers = viewer.getPlugin(MarkersPlugin);
+  state.markers = markers;
   state.markers.addEventListener("select-marker", ({ marker, rightClick }) => {
     if (!rightClick) activateMarker(marker);
   });
@@ -157,7 +178,7 @@ function renderHotspots() {
     content: infoContent(info),
     data: { info, label: `Information : ${info.title}` },
   }));
-  state.markers.setMarkers([...navigation, ...information]);
+  state.markers?.setMarkers([...navigation, ...information]);
 
   const links = $("#tour-scene-links");
   links.replaceChildren();
@@ -173,11 +194,7 @@ function renderHotspots() {
     button.type = "button";
     button.className = "tour-info-link";
     button.textContent = `ⓘ ${info.title}`;
-    button.addEventListener("click", () => {
-      if (state.loading || !state.loaded) return;
-      state.viewer.rotate(info.position);
-      state.viewer.panel.show({ id: "tour-info", content: infoContent(info) });
-    });
+    button.addEventListener("click", () => showInfo(info));
     links.append(button);
   });
 }
@@ -203,6 +220,16 @@ function updateSceneUI() {
   updateSelection();
 }
 
+async function loadStaticScene(scene) {
+  $("#viewer").hidden = true;
+  $("#tour-drag-hint").textContent = "Aperçu fixe · utilisez les boutons sous l’image pour poursuivre la visite";
+  const image = $("#tour-static-image");
+  image.alt = `${scene.label} · ${dateLabel(scene.date)}`;
+  image.src = state.tour.adapter === "dual-fisheye" ? (scene.thumbnail || scene.panorama) : scene.panorama;
+  await image.decode();
+  $("#tour-static-view").hidden = false;
+}
+
 async function goToScene(tourId, sceneId, { focus = false } = {}) {
   if (state.loading) {
     state.queued = { tourId, sceneId, focus };
@@ -217,24 +244,30 @@ async function goToScene(tourId, sceneId, { focus = false } = {}) {
   state.loaded = false;
   setBusy(true);
   showError(false);
+  $("#tour-static-view").hidden = true;
+  $("#tour-static-info").hidden = true;
   $("#tour-scene-links").replaceChildren();
   $("#tour-live-status").textContent = `Chargement : ${scene.label}…`;
   if (changedTour) renderPlaces();
   updateSceneUI();
   try {
-    if (!state.viewer || state.adapter !== tour.adapter) createViewer(tour.adapter);
-    state.markers.clearMarkers();
-    state.viewer.panel.hide();
-    const loaded = await state.viewer.setPanorama(scene.panorama, {
-      caption: `${scene.label} · ${dateLabel(scene.date)}`,
-      description: scene.description,
-      position: scene.defaultPosition,
-      zoom: 30,
-      transition: reducedMotion() ? false : { speed: 450, rotation: false, effect: "fade" },
-      showLoader: true,
-    });
-    if (!loaded) throw new Error("Chargement du panorama interrompu.");
-    await state.ready;
+    if (!state.viewerUnavailable && (!state.viewer || state.adapter !== tour.adapter)) createViewer(tour.adapter);
+    if (state.viewerUnavailable) {
+      await loadStaticScene(scene);
+    } else {
+      state.markers.clearMarkers();
+      state.viewer.panel.hide();
+      const loaded = await state.viewer.setPanorama(scene.panorama, {
+        caption: `${scene.label} · ${dateLabel(scene.date)}`,
+        description: scene.description,
+        position: scene.defaultPosition,
+        zoom: 30,
+        transition: reducedMotion() ? false : { speed: 450, rotation: false, effect: "fade" },
+        showLoader: true,
+      });
+      if (!loaded) throw new Error("Chargement du panorama interrompu.");
+      await state.ready;
+    }
     state.loaded = true;
     state.remembered.set(tour.id, scene.id);
     renderHotspots();
@@ -243,7 +276,7 @@ async function goToScene(tourId, sceneId, { focus = false } = {}) {
     url.searchParams.set("visite", tour.id);
     url.searchParams.set("vue", scene.id);
     history.replaceState(null, "", url);
-    if (focus) $("#viewer").focus({ preventScroll: true });
+    if (focus) $(state.viewerUnavailable ? "#tour-scene-description" : "#viewer").focus({ preventScroll: true });
   } catch (error) {
     state.loaded = false;
     console.error("Chargement 360° impossible :", error);

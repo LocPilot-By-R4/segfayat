@@ -4751,3 +4751,17 @@ input {
   .tour-legend { gap:9px 16px;font-size:11px;margin-bottom:16px; }
   .tour-hotspot-label { display:none; }
 }
+
+/* Keep the controls above hotspots and the iPhone fullscreen view above the page. */
+.tour-layout .viewer-shell .psv-navbar { z-index:90 !important; }
+#viewer.psv-fullscreen-emulation { z-index:9999; }
+.tour-layout .viewer-shell:has(#viewer.psv-fullscreen-emulation) {
+  z-index:10000;
+  overflow:visible;
+}
+.tour-static-view[hidden],.tour-static-info[hidden],.tour-layout #viewer[hidden] { display:none !important; }
+.tour-static-view { position:absolute;inset:0;z-index:1;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:12px;padding:58px 12px 12px;background:#071b29; }
+.tour-static-view img { width:100%;height:100%;object-fit:contain;min-height:0; }
+.tour-static-view p { margin:0;padding:0 10px;color:#c5d5df;font-size:12px;line-height:1.55;text-align:center; }
+.tour-static-info { padding:18px 22px;margin-bottom:18px;background:#102e3d;border:1px solid #366676;border-radius:10px; }
+.tour-static-info:focus { outline:2px solid #59bfd3;outline-offset:3px; }
