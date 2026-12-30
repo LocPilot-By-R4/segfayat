@@ -38,4 +38,10 @@ Les nouvelles images sont copiées sans retouche ni réencodage. Les 23 reportag
 
 Syntaxe JavaScript, identifiants HTML, ressources locales, cibles des hotspots, réciprocité et connexité des liens vérifiés. Les coordonnées sont contrôlées selon l’adaptateur de chaque visite. Les médias d’origine sont conservés.
 
+## Vérification de la publication
+
+Le 30 décembre 2026, sur GitHub Pages : changement de visite, navigation entre points, navigation au clavier via les boutons équivalents, date de la vue du 29 octobre, ouverture des informations, mémorisation du point de vue et sélection commune aux deux visites vérifiés. Le ZIP des 25 panoramas a été téléchargé depuis le site et contrôlé : 25 fichiers, 13 649 631 octets, aucune erreur CRC.
+
+Le navigateur de contrôle ne disposait pas de WebGL 2 : ces essais en ligne utilisent l’aperçu fixe de secours. Le rendu sphérique, les clics sur les marqueurs superposés et le plein écran 3D n’ont donc pas été vérifiés visuellement dans cet environnement. Leur intégration a été relue contre le code de Photo Sphere Viewer 5.15.1. Les hotspots sont réaffichés à chaque nouvelle vue et leur bouton est synchronisé avec cet état.
+
 Pour une vérification locale, servir le dossier avec `python3 -m http.server 8080` puis ouvrir `http://localhost:8080/#immersion`. Les bibliothèques Photo Sphere Viewer sont chargées depuis jsDelivr et nécessitent une connexion Internet.

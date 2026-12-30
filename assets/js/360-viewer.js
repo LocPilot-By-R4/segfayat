@@ -179,6 +179,7 @@ function renderHotspots() {
     data: { info, label: `Information : ${info.title}` },
   }));
   state.markers?.setMarkers([...navigation, ...information]);
+  state.markers?.showAllMarkers();
 
   const links = $("#tour-scene-links");
   links.replaceChildren();
